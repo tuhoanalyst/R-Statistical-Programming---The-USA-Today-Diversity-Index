@@ -1,0 +1,210 @@
+---
+title: 'Homework #2: SDGB-7844'
+author: "Student Name"
+fordham_id_number: "A#"
+fordham_email: "student@fordham.edu"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+Choose 7 problems below to complete.  If "chapter" and "exercise" is listed below, the question comes from our text, **Introduction to Scientific Programming and Simulation with R**.  Otherwise, solve the problem as presented here in our template.  Please comment your code where appropriate.
+
+If you choose not to solve a problem, please remove that problem from the template by deleting the question text and R "chunk".
+
+
+### Chapter 3 - Exercise 2
+
+```{r}
+#Simulate function h
+h <- function(x, n) {
+  result <- 1
+  for (i in 2:n) {
+    result <- result + x^i
+  }
+  return(result)
+}
+
+# Example
+x <- 10
+n <- 100
+result <- h(x, n)
+print(result)  
+
+
+```
+
+### Chapter 3 - Exercise 4
+
+
+```{r}
+#Simulate function h
+h <- function(x, n) {
+  result1 <- 1  
+  i <- 1        
+  while (i <= n) {
+    result1 <- result1 + x^i  
+    i <- i + 1                
+  }
+  return(result1)  # Return the result
+}
+
+h <- function(x, n){
+  result2 <- sum(c(1, x^(1:n)))
+}
+
+# Example
+x <- 10
+n <- 100
+result2 <- h(x,n)
+print(result2)
+
+
+
+
+```
+
+### Chapter 3 - Exercise 6
+
+
+```{r}
+#Simulate function to calculate geometric mean
+geometricMean <- function(x) {
+  sumResult <- 1
+  n <- length(x)
+  for (i in x) {
+    sumResult <- sunResult * i
+  }
+  return(sumResult^(1/n))
+}
+
+
+```
+
+### Chapter 3 - Exercise 7
+
+
+```{r}
+#Simulate function to calculate sum of first three elements in vector
+geometricMeanFirstThree <- function(x){
+  n <- min(length(x), 3)
+  sumResult3 <- sum(x[1:n])
+  return(sumResult3)
+}
+
+```
+
+
+### Chapter 3 - Exercise 10
+
+```{r}
+#Find minimum of vector x using for loop
+x <- c(10, 12, 14, 16, 18, 20)
+
+x.min <- x[1]
+
+for (i in 2:length(x)){
+  if (x[i] < x.min){
+    x.min <- x[i]
+  }
+}
+
+print(x.min)
+
+```
+
+
+### Chapter 3 - Exercise 12
+
+```{r}
+
+# Function to simulate a roll
+roll <- function() {
+  sum(ceiling(6 * runif(2)))
+}
+
+# Function to simulate a game of craps
+game_craps <- function() {
+  # Roll the dice for the first time
+  first_roll <- roll()
+  
+  if (first_roll %in% c(7, 11)) {
+    # Win on the first roll
+    return("Win")
+  } else if (first_roll %in% c(2, 3, 12)) {
+    # Lose on the first roll
+    return("Lose")
+  } else {
+    # Repeat rolling until win or lose
+    while (TRUE) {
+      next_roll <- roll()
+      if (next_roll == first_roll) {
+        return("Win")
+      } else if (next_roll == 7) {
+        return("Lose")
+      }
+    }
+  }
+}
+
+result <- game_craps()
+print(result)
+
+
+```
+
+
+### Chapter 3 - Exercise 15
+
+```{r}
+
+```
+
+
+For the following questions below, you may not use R's built in formulas for the sum, mean, median, or standard deviation.  You must use a loop to calculate these values.
+
+### Skewness
+
+Karl Pearson derived two statistics for estimating the skewness of sample of data.  Pearson's coefficient of skewness #2 is calculated as follows:
+
+$$\text{Sk}_{2}= \frac{3 (\bar{x}-Median)}{s}$$
+Calculate Pearson's Skewness statistic #2 for the following sample of data:
+
+$$[1.5, 1.4, 10.3, 17.3,  0.8,  0.2,  4.6, 1.8,  6.1,  9.2,  5.3,  4.2,  1.0,  6.7, 12.5 ]$$
+
+After calculating the statistic, please explain what this indicates for the distribution of our sample.  Please note that you can create a histogram of your sample ```x``` by using the function: ```hist(x)```
+
+```{r}
+#Calculate mean (x), median, standard deviation to calculate Pearson's coefficient of skewness
+
+y <- c(1.5, 1.4, 10.3, 17.3,  0.8,  0.2,  4.6, 1.8,  6.1,  9.2,  5.3,  4.2,  1.0,  6.7, 12.5 )
+median_y <- median(y)
+mean_y <- mean(y)
+sd_y <- sd(y)
+
+PearsonResult <- (3*(mean_y - median_y)) / sd_y
+print(PearsonResult)
+
+hist(y)
+
+#The result is 0.5590 which is a positive value and indicates a positively-skewed of distribution. 
+
+```
+
+
+### Kurtosis
+
+Kurtosis is primarily a measure of the heaviness of the tails of a distribution.  The normal distribution has a kurtosis equal to 3.  The forumla for calculating kurtosis is as follows:
+
+$$ \text{Kurtosis} = \frac{(\sum{x_i-\bar{x})^4}}{(\sum{x_i-\bar{x}^2)^2}}$$
+$$[5, 7, 5, 7, 6, 9, 5, 2, 6, 6, 8, 9, 4, 6, 2, 4, 7, 3, 5, 5]$$
+
+After calculating the statistic, please explain what this indicates for the distribution of our sample.  Please note that you can create a histogram of your sample ```x``` by using the function: ```hist(x)```
+
+```{r}
+
+```
+
+
